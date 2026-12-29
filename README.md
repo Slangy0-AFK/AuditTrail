@@ -1,8 +1,8 @@
-# Recall and DeepTrace
+# AuditTrail and DeepTrace
 
-Recall is the testing and proof layer: it runs repeatable qualification checks across the other tools and records evidence, so results can be verified instead of trusted.
+AuditTrail is the testing and proof layer: it runs repeatable qualification checks across the other tools and records evidence, so results can be verified instead of trusted.
 
-Recall is a retrieval and memory evaluation framework built on the execution foundations of the Zeta Scaling Toolkit. It brings together persistent external memory, retrieval adapters, source-grounded response handling, and repeatable qualification workflows.
+AuditTrail is a retrieval and memory evaluation framework built on the execution foundations of the ContextWindow. It brings together persistent external memory, retrieval adapters, source-grounded response handling, and repeatable qualification workflows.
 
 ## System capabilities
 
@@ -14,13 +14,13 @@ Recall is a retrieval and memory evaluation framework built on the execution fou
 
 ## Qualification record
 
-The current repository records a lightweight four-system qualification across Recall/DeepTrace, Zeta, MathMesh, and Deterministic RAG components. The completed qualification reported:
+The current repository records a lightweight four-system qualification across AuditTrail/DeepTrace, ContextWindow, PromptGate, and CitationGate components. The completed qualification reported:
 
 - **151/151** final phase checks passed.
 - **15/15** qualification criteria satisfied.
 - Approximately **686 MB** peak memory against a 6,144 MB limit.
-- MathMesh qualification: **24/48** checks.
-- Deterministic RAG native checks: **3/3** passed.
+- PromptGate qualification: **24/48** checks.
+- CitationGate native checks: **3/3** passed.
 - Fault-isolation checks: **3/3** passed.
 
 The results are tied to the recorded revisions, model configuration, and qualification artifacts. See the repository's test reports and run records for the detailed evidence.
@@ -29,14 +29,14 @@ The results are tied to the recorded revisions, model configuration, and qualifi
 
 Use the repository test instructions and pinned model revisions when reproducing qualification runs. Preserve the run configuration, source revisions, and machine-readable outputs with each report.
 
-## Integration with the AI Reliability & Operations Framework
+## Integration with ProofGate Core
 
 **System role:** Memory and retrieval.
 
-Provides persistent external memory, retrieval adapters, source-linked response handling, and qualification records to the AI Reliability framework.
+Provides persistent external memory, retrieval adapters, source-linked response handling, and qualification records to ProofGate Core.
 
-**Connection contract:** A memory/retrieval adapter maps the framework's task and source contracts to Recall storage and retrieval operations and returns source references with results.
+**Connection contract:** A memory/retrieval adapter maps the framework's task and source contracts to AuditTrail storage and retrieval operations and returns source references with results.
 
-The central integration guide and module inventory are maintained in the [AI Reliability & Operations Framework](https://github.com/Slangy0-AFK/AI-Reliability-Operations-Framework). Each repository retains its own source, version history, and release process.
+The central integration guide and module inventory are maintained in the [ProofGate Core](https://github.com/Slangy0-AFK/AI-Reliability-Operations-Framework). Each repository retains its own source, version history, and release process.
 
-**Runtime handoff:** The host registers a Recall adapter that maps the shared memory and retrieval request to Recall's storage and retrieval interfaces and returns source references with the result.
+**Runtime handoff:** The host registers an AuditTrail adapter that maps the shared memory and retrieval request to AuditTrail's storage and retrieval interfaces and returns source references with the result.
