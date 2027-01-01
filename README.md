@@ -40,3 +40,23 @@ Provides persistent external memory, retrieval adapters, source-linked response 
 The central integration guide and module inventory are maintained in the [ProofGate Core](https://github.com/Slangy0-AFK/AI-Reliability-Operations-Framework). Each repository retains its own source, version history, and release process.
 
 **Runtime handoff:** The host registers an AuditTrail adapter that maps the shared memory and retrieval request to AuditTrail's storage and retrieval interfaces and returns source references with the result.
+
+## The GateGard stack
+
+This tool is one of nine that run as one system. Each sits in the path of an AI agent and checks one thing:
+
+- **PromptGate** — checks what comes in; stops bad instructions before the model sees them.
+- **ContextWindow** — the memory design; keeps the start and the recent stretch in focus at any length, in bounded memory.
+- **ToolCall Gate** — checks every proposed action; an action runs only when it is allowed.
+- **ParadoxGate** — the behavior firewall: task anchor, drift watch, spend envelope, repetition breakers, canary targets.
+- **InvariantGate** — fast shape and intent checks on every proposed action.
+- **CitationGate** — checks claims against their sources before text ships.
+- **TokenBudget** — tracks spend and settles it against the budget.
+- **AuditTrail** — the evidence layer; records events in order so results can be verified.
+- **ProofGate Core** — the frame that wires the nine together.
+
+## Measured results
+
+Full-stack run, December 31, 2026 — all nine tools in one process over a 1,000,000-position stream: AuditTrail recorded 415 events at a mean of 0.037 ms per append, and its validate_evidence() returned VALID.
+
+Full results: https://github.com/Slangy0-AFK/ContextWindow/tree/main/1-million-run
